@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Planner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #2f6bd9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 420px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #2f6bd9;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-box button {
+            padding: 10px 20px;
+            background: #2f6bd9;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .input-box button:hover {
+            background: #1f54b5;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: #cfe6ea;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            background: #1b2fae;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #0f1d80;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="1 hours">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList">
+        <li>
+            I will wake up at 8 in the morning
+            <button class="delete-btn" onclick="deleteTask(this)">🗑</button>
+        </li>
+        <li>
+            I will practice html for 1 hour
+            <button class="delete-btn" onclick="deleteTask(this)">🗑</button>
+        </li>
+        <li>
+            I will give time for 2 hours css
+            <button class="delete-btn" onclick="deleteTask(this)">🗑</button>
+        </li>
+        <li>
+            Then I will have breakfast
+            <button class="delete-btn" onclick="deleteTask(this)">🗑</button>
+        </li>
+    </ul>
+</div>
+
+<script>
+    function addTask() {
+        const input = document.getElementById("taskInput");
+        const taskText = input.value.trim();
+
+        if (taskText === "") {
+            alert("Please enter a task");
+            return;
+        }
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            ${taskText}
+            <button class="delete-btn" onclick="deleteTask(this)">🗑</button>
+        `;
+
+        document.getElementById("taskList").appendChild(li);
+        input.value = "";
+    }
+
+    function deleteTask(button) {
+        button.parentElement.remove();
+    }
+</script>
+
+</body>
+</html>
